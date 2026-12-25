@@ -12,23 +12,26 @@ body {
 header {
   position: relative;
   overflow: hidden;
-  padding: 30px 20px;
+  min-height: 220px;
+  padding: 44px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   color: #ffffff;
-
-  /* পুরো হেডারে ব্যাকগ্রাউন্ড ছবি + হালকা ডার্ক লেয়ার */
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.80), rgba(15, 23, 42, 0.90)),
-    url("images/header-bg.png");
+    linear-gradient(rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.82)),
+    url("images/header-bg.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
-/* হেডারের ভেতরের লেখাগুলো ছবির ওপরে পরিষ্কার রাখার জন্য */
 header * {
   position: relative;
   z-index: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
 }
 
 .container {
