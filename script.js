@@ -1159,20 +1159,14 @@ const modalArtist = document.getElementById("modalArtist");
 const modalLyrics = document.getElementById("modalLyrics");
 const closeModal = document.getElementById("closeModal");
 
-// ইংরেজি সংখ্যাকে বাংলা সংখ্যায় রূপান্তর করার জন্য
-function toBanglaNumber(num) {
-  const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-  return String(num).replace(/\d/g, (digit) => banglaDigits[digit]);
-}
-
 function renderSongs(list) {
   songGrid.innerHTML = "";
-  list.forEach((song, index) => {
+  list.forEach((song) => {
     const card = document.createElement("div");
     card.className = "song-card";
     card.innerHTML = `
       <div>
-        <div class="folder-icon">${toBanglaNumber(index + 1)}</div>
+        <div class="folder-icon"></div>
         <h3>${song.title}</h3>
         <p class="artist">${song.artist}</p>
       </div>
@@ -1187,38 +1181,23 @@ function openLyrics(song) {
   modalTitle.textContent = song.title;
   modalArtist.textContent = song.artist;
   modalLyrics.textContent = song.lyrics;
-  lyricsModal.classList.add("active");
-  lyricsModal.setAttribute("aria-hidden", "false");
+  modal.classList.add("show");
 }
 
-function closeLyricsModal() {
-  lyricsModal.classList.remove("active");
-  lyricsModal.setAttribute("aria-hidden", "true");
-}
+closeModal.addEventListener("click", () => modal.classList.remove("show"));
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) modal.classList.remove("show");
+});
 
 searchInput.addEventListener("input", (e) => {
-  const query = e.target.value.trim().toLowerCase();
+  const q = e.target.value.trim().toLowerCase();
   const filtered = songs.filter(
-    (song) =>
-      song.title.toLowerCase().includes(query) ||
-      song.artist.toLowerCase().includes(query) ||
-      song.lyrics.toLowerCase().includes(query)
+    (s) =>
+      s.title.toLowerCase().includes(q) ||
+      s.artist.toLowerCase().includes(q) ||
+      s.lyrics.toLowerCase().includes(q)
   );
   renderSongs(filtered);
-});
-
-closeModal.addEventListener("click", closeLyricsModal);
-
-lyricsModal.addEventListener("click", (e) => {
-  if (e.target === lyricsModal) {
-    closeLyricsModal();
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeLyricsModal();
-  }
 });
 
 renderSongs(songs);
