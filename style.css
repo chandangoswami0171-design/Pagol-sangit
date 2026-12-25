@@ -10,10 +10,30 @@ body {
 }
 
 header {
-  background-color: #2c3e50;
-  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 20px;
   text-align: center;
-  padding: 32px 20px;
+  color: #ffffff;
+
+  /* পুরো হেডারে ব্যাকগ্রাউন্ড ছবি + হালকা ডার্ক লেয়ার */
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.80), rgba(15, 23, 42, 0.90)),
+    url("images/header-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+header h1,
+header p {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* হেডারের ভেতরের লেখাগুলো ছবির ওপরে পরিষ্কার রাখার জন্য */
+header * {
+  position: relative;
+  z-index: 1;
 }
 
 .container {
