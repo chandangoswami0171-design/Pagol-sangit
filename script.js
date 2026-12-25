@@ -1146,7 +1146,8 @@ const songs = [
     title: "সামনে আসছে...",
     artist: "তাল- অজ্ঞাত",
     lyrics: `পরে দেখো`
-  }
+  },
+  // একইভাবে বাকি গানগুলো নিচে যোগ করবে...
 ];
 
 const songGrid = document.getElementById("songGrid");
@@ -1157,14 +1158,20 @@ const modalArtist = document.getElementById("modalArtist");
 const modalLyrics = document.getElementById("modalLyrics");
 const closeModal = document.getElementById("closeModal");
 
+// ইংরেজি সংখ্যাকে বাংলা সংখ্যায় রূপান্তর করার জন্য
+function toBanglaNumber(num) {
+  const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return String(num).replace(/\d/g, (digit) => banglaDigits[digit]);
+}
+
 function renderSongs(list) {
   songGrid.innerHTML = "";
-  list.forEach((song) => {
+  list.forEach((song, index) => {
     const card = document.createElement("div");
     card.className = "song-card";
     card.innerHTML = `
       <div>
-        <div class="folder-icon"></div>
+        <div class="folder-icon">${toBanglaNumber(index + 1)}</div>
         <h3>${song.title}</h3>
         <p class="artist">${song.artist}</p>
       </div>
