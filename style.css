@@ -25,11 +25,6 @@ header {
   background-repeat: no-repeat;
 }
 
-header h1,
-header p {
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-}
-
 /* হেডারের ভেতরের লেখাগুলো ছবির ওপরে পরিষ্কার রাখার জন্য */
 header * {
   position: relative;
