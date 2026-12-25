@@ -3,113 +3,67 @@
 }
 
 body {
+  font-family: "Noto Sans Bengali", Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #2c3e50;
   margin: 0;
-  font-family: "Noto Sans Bengali", sans-serif;
-  background: #878991;
-  color: #ffffff;
 }
 
-.site-header {
-  position: relative;
-  min-height: 270px;
-  padding: 46px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+header {
+  background-color: #2c3e50;
+  color: #fff;
   text-align: center;
-  color: #ffffff;
-  background-color: #243447;
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.82)),
-    url("./images/golden-temple.png");
-  background-size: cover;
-  background-position: center 25%;
-  background-repeat: no-repeat;
-}
-
-.header-inner {
-  max-width: 820px;
-  position: relative;
-  z-index: 1;
-}
-
-.site-header h1 {
-  margin: 0 0 10px;
-  font-size: clamp(24px, 4vw, 38px);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-}
-
-.subtitle {
-  margin: 0 0 8px;
-  font-size: 16px;
-  font-weight: 600;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-}
-
-.dedication {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #f3f4f6;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  padding: 32px 20px;
 }
 
 .container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 28px 18px 48px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
 }
 
-.search-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 26px;
+.search-box {
+  max-width: 520px;
+  margin: 0 auto 28px;
 }
 
-#searchInput {
+.search-box input {
   width: 100%;
   padding: 12px 16px;
-  font-size: 16px;
-  font-family: inherit;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  font-size: 15px;
   outline: none;
-}
-
-#searchInput:focus {
-  border-color: #2c3e50;
 }
 
 .song-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
 }
 
 .song-card {
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-3px);
 }
 
 .folder-icon {
-  width: 46px;
-  height: 36px;
-  background: #ffbf00;
+  width: 42px;
+  height: 34px;
+  background: #f6c945;
   border-radius: 4px 8px 8px 8px;
   margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  font-weight: 700;
-  color: #2b5988;
 }
 
 .song-card h3 {
@@ -117,63 +71,47 @@ body {
   font-size: 18px;
 }
 
-.song-card .artist {
-  margin: 0 0 18px;
-  font-size: 14px;
+.artist {
   color: #6c7a89;
+  font-size: 14px;
+  margin: 0 0 16px;
 }
 
 .open-btn {
   width: 100%;
-  padding: 11px 14px;
+  padding: 10px 12px;
   border: none;
   border-radius: 8px;
   background: #2c3e50;
-  color: #ffffff;
-  font-size: 15px;
-  font-family: inherit;
+  color: #fff;
+  font-size: 14px;
   cursor: pointer;
 }
 
-.modal-overlay {
+/* Modal */
+.modal {
+  display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  display: none;
+  background: rgba(0, 0, 0, 0.55);
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 20px;
 }
 
-.modal-overlay.active {
+.modal.show {
   display: flex;
 }
 
 .modal-box {
-  background: #2b2b2b;
-  color: #f1f1f1;
+  background: #fff;
   width: 100%;
-  max-width: 640px;
+  max-width: 620px;
   max-height: 85vh;
   overflow-y: auto;
   border-radius: 12px;
   padding: 28px;
   position: relative;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-.modal-box h2 {
-  margin: 0 0 6px;
-  padding-right: 32px;
-  font-size: 20px;
-  color: #ffffff;
-}
-
-.modal-box .artist {
-  color: #dcdcdc;
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 22px;
 }
 
 .close-btn {
@@ -182,14 +120,12 @@ body {
   right: 16px;
   border: none;
   background: transparent;
-  font-size: 28px;
-  color: #ffffff;
+  font-size: 26px;
   cursor: pointer;
 }
 
 .lyrics {
   white-space: pre-line;
   line-height: 1.9;
-  font-size: 17px;
-  color: #e6e6e6;
+  font-size: 16px;
 }
