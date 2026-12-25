@@ -12,7 +12,7 @@ body {
 header {
   position: relative;
   overflow: hidden;
-  min-height: 220px;
+  min-height: 260px;
   padding: 44px 24px;
   display: flex;
   flex-direction: column;
@@ -21,17 +21,17 @@ header {
   text-align: center;
   color: #ffffff;
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.68), rgba(15, 23, 42, 0.82)),
-    url("images/header-bg.jpg");
+    linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.78)),
+    url("images/Golden Temple.png");
   background-size: cover;
-  background-position: center;
+  background-position: center 25%;
   background-repeat: no-repeat;
 }
 
 header * {
   position: relative;
   z-index: 1;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
 .container {
