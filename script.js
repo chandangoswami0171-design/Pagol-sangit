@@ -1187,23 +1187,38 @@ function openLyrics(song) {
   modalTitle.textContent = song.title;
   modalArtist.textContent = song.artist;
   modalLyrics.textContent = song.lyrics;
-  modal.classList.add("show");
+  lyricsModal.classList.add("active");
+  lyricsModal.setAttribute("aria-hidden", "false");
 }
 
-closeModal.addEventListener("click", () => modal.classList.remove("show"));
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.remove("show");
-});
+function closeLyricsModal() {
+  lyricsModal.classList.remove("active");
+  lyricsModal.setAttribute("aria-hidden", "true");
+}
 
 searchInput.addEventListener("input", (e) => {
-  const q = e.target.value.trim().toLowerCase();
+  const query = e.target.value.trim().toLowerCase();
   const filtered = songs.filter(
-    (s) =>
-      s.title.toLowerCase().includes(q) ||
-      s.artist.toLowerCase().includes(q) ||
-      s.lyrics.toLowerCase().includes(q)
+    (song) =>
+      song.title.toLowerCase().includes(query) ||
+      song.artist.toLowerCase().includes(query) ||
+      song.lyrics.toLowerCase().includes(query)
   );
   renderSongs(filtered);
+});
+
+closeModal.addEventListener("click", closeLyricsModal);
+
+lyricsModal.addEventListener("click", (e) => {
+  if (e.target === lyricsModal) {
+    closeLyricsModal();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeLyricsModal();
+  }
 });
 
 renderSongs(songs);
